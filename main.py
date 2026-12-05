@@ -711,6 +711,7 @@ if __name__ == "__main__":
     # whichever default models forecasting-tools picks based on your env vars;
     # uncomment and edit to pin specific models.
    template_bot = FallTemplateBot2026(
+template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=1,
         use_research_summary_to_forecast=False,
@@ -720,32 +721,31 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="deepseek/deepseek-chat",
+                model="openrouter/google/gemma-4-31b-it:free",
                 temperature=0.3,
                 timeout=60,
                 allowed_tries=3,
             ),
             "summarizer": GeneralLlm(
-                model="deepseek/deepseek-chat",
+                model="openrouter/google/gemma-4-26b-a4b-it:free",
                 temperature=0.2,
                 timeout=60,
                 allowed_tries=3,
             ),
             "researcher": GeneralLlm(
-                model="deepseek/deepseek-chat",
+                model="openrouter/google/gemma-4-31b-it:free",
                 temperature=0.3,
                 timeout=60,
                 allowed_tries=3,
             ),
             "parser": GeneralLlm(
-                model="deepseek/deepseek-chat",
+                model="openrouter/google/gemma-4-26b-a4b-it:free",
                 temperature=0.1,
                 timeout=60,
                 allowed_tries=3,
             ),
         },
-    )
-
+    )  
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
     # whenever those rotate seasons.
