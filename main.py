@@ -720,25 +720,25 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="deepseek/deepseek-chat",
                 temperature=0.3,
                 timeout=60,
                 allowed_tries=3,
             ),
             "summarizer": GeneralLlm(
-                model="openrouter/google/gemma-4-26b-a4b-it:free",
+                model="deepseek/deepseek-chat",
                 temperature=0.2,
                 timeout=60,
                 allowed_tries=3,
             ),
             "researcher": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="deepseek/deepseek-chat",
                 temperature=0.3,
                 timeout=60,
                 allowed_tries=3,
             ),
             "parser": GeneralLlm(
-                model="openrouter/google/gemma-4-26b-a4b-it:free",
+                model="deepseek/deepseek-chat",
                 temperature=0.1,
                 timeout=60,
                 allowed_tries=3,
