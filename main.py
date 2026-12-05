@@ -711,7 +711,6 @@ if __name__ == "__main__":
     # whichever default models forecasting-tools picks based on your env vars;
     # uncomment and edit to pin specific models.
    template_bot = FallTemplateBot2026(
-   template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=1,
         use_research_summary_to_forecast=False,
