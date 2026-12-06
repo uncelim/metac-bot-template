@@ -790,7 +790,12 @@ if __name__ == "__main__":
                 client.CURRENT_MINIBENCH_ID, return_exceptions=True
             )
         )
-        forecast_reports = seasonal_tournament_reports + minibench_reports
+        market_pulse_reports = asyncio.run(
+            template_bot.forecast_on_tournament(
+                33131, return_exceptions=True
+            )
+        )
+        forecast_reports = seasonal_tournament_reports + minibench_reports + market_pulse_reports
     elif run_mode == "metaculus_cup":
         template_bot.skip_previously_forecasted_questions = False
         forecast_reports = asyncio.run(
