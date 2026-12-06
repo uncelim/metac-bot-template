@@ -1,4 +1,4 @@
-# UncelimAll-MetacBot v2 automated tournament schedule
+# UncelimAll-MetacBot v3.0 automated tournament schedule (Fall 2026 FutureEval + MiniBench + Market Pulse 26Q4)
 name: Forecast on new AI tournament questions
 
 on:
@@ -7,12 +7,13 @@ on:
     - cron: "7,27,47 * * * *"
 
 concurrency:
-  group: ${{ github.workflow }}
+  group: uncelim-metacbot-v3-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   forecast_job:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
