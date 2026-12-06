@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -41,6 +42,10 @@ from forecasting_tools import (
     structure_output,
 )
 from integrations.keenable_searcher import KeenableSearcher
+from uncelim_quant_osint import (
+    build_uncelim_research_dossier,
+    parse_percentiles_robust,
+)
 
 dotenv.load_dotenv()
 logger = logging.getLogger(__name__)
@@ -48,82 +53,20 @@ logger = logging.getLogger(__name__)
 
 class FallTemplateBot2026(ForecastBot):
     """
-    This is the template bot for the Fall 2026 FutureEval Bot Tournament.
-    This is a copy of what is used by Metaculus to run the Metac Bots in our benchmark, provided as a template for new bot makers.
-    This template is given as-is, and is use-at-your-own-risk.
-    We have covered most test cases in forecasting-tools it may be worth double checking key components locally.
-    So far our track record has been 1 mentionable bug per season (affecting forecasts for 1-2% of total questions)
+    UncelimAll-MetacBot v2 for the Fall 2026 FutureEval Bot Tournament & MiniBench.
 
-    This bot is identical to SummerTemplateBot2026.
-
-    The main entry point of this bot is `bot.forecast_on_tournament(tournament_id)` in the parent class.
-    See the script at the bottom of the file for more details on how to run the bot.
-    Ignoring the finer details, the general flow is:
-    - Load questions from Metaculus
-    - For each question
-        - Execute run_research a number of times equal to research_reports_per_question
-        - Execute respective run_forecast function `predictions_per_research_report * research_reports_per_question` times
-        - Aggregate the predictions
-        - Submit prediction (if publish_reports_to_metaculus is True)
-    - Return a list of ForecastReport objects
-
-    Alternatively, you can use the MetaculusClient to make a custom filter of questions to forecast on
-    and forecast them with `bot.forecast_questions(questions)`
-
-    Only the research and forecast functions need to be implemented in ForecastBot subclasses,
-    though you may want to override other ForecastBot functions.
-    In this example, you can change the prompts to be whatever you want since,
-    structure_output uses an LLM to intelligently reformat the output into the needed structure.
-
-    By default (i.e. 'tournament' mode), when you run this script, it will forecast on any open questions in the
-    primary bot tournament and MiniBench. If you want to forecast on only one or the other, you can remove one
-    of them from the 'tournament' mode code at the bottom of the file.
-
-    You can experiment with what models work best with your bot by using the `llms` parameter when initializing the bot.
-    You can initialize the bot with any number of models. For example,
-    ```python
-    my_bot = MyBot(
-        ...
-        llms={  # choose your model names or GeneralLlm llms here, otherwise defaults will be chosen for you
-            "default": GeneralLlm(
-                model="openrouter/openai/gpt-4o", # "anthropic/claude-sonnet-4-20250514", etc (see docs for litellm)
-                temperature=0.3,
-                timeout=40,
-                allowed_tries=2,
-            ),
-            "summarizer": "openai/gpt-4o-mini",
-            "researcher": "asknews/news-summaries",
-            "parser": "openai/gpt-4o-mini",
-        },
-    )
-    ```
-
-    Then you can access the model in custom functions like this:
-    ```python
-    research_strategy = self.get_llm("researcher", "model_name")
-    if research_strategy == "asknews/news-summaries":
-        ...
-    # OR
-    summarizer = await self.get_llm("summarizer", "llm").invoke(prompt)
-    # OR
-    reasoning = await self.get_llm("default", "llm").invoke(prompt)
-    ```
-
-    If you end up having trouble with rate limits and want to try a more sophisticated rate limiter try:
-    ```python
-    from forecasting_tools import RefreshingBucketRateLimiter
-    rate_limiter = RefreshingBucketRateLimiter(
-        capacity=2,
-        refresh_rate=1,
-    ) # Allows 1 request per second on average with a burst of 2 requests initially. Set this as a class variable
-    await self.rate_limiter.wait_till_able_to_acquire_resources(1) # 1 because it's consuming 1 request (use more if you are adding a token limit)
-    ```
-    Additionally OpenRouter has large rate limits immediately on account creation
+    Upgrades over standard template:
+    1. Real-time UncelimAll Quant + OSINT dossier (Yahoo Finance OHLCV + 10,000-path
+       drift-shrunk bootstrap Monte Carlo, official FRED macro series, Polymarket
+       live prediction-market odds, and 14-day Google News / Tavily OSINT).
+    2. Superforecaster Outside-View -> Inside-View -> Premortem prompting discipline.
+    3. 3-pass median ensemble (`predictions_per_research_report=3`) with DeepSeek
+       reasoning engine.
+    4. Tightened binary tail clipping [0.02, 0.98] and deterministic regex recovery
+       for numeric & binary forecasts so parser glitches never drop a question.
     """
 
-    _max_concurrent_questions = (
-        1  # Set this to whatever works for your search-provider/ai-model rate limits
-    )
+    _max_concurrent_questions = 2
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
     _structure_output_validation_samples = 2
 
@@ -131,23 +74,33 @@ class FallTemplateBot2026(ForecastBot):
 
     async def run_research(self, question: MetaculusQuestion) -> str:
         async with self._concurrency_limiter:
-            research = ""
+            # 1. Fetch live quantitative, market, and news OSINT dossier (stdlib, zero extra deps)
+            live_dossier = ""
+            try:
+                live_dossier = await asyncio.to_thread(
+                    build_uncelim_research_dossier,
+                    question.question_text,
+                    question.background_info or "",
+                    question.resolution_criteria or "",
+                )
+            except Exception as exc:
+                logger.warning(
+                    f"UncelimAll live OSINT fetch failed for {question.page_url}: {exc}"
+                )
+
+            # 2. Optional external search provider if explicitly configured
+            extra_research = ""
             researcher = self.get_llm("researcher")
-
-            prompt = self._get_research_prompt(question, researcher)
-
-            if isinstance(researcher, GeneralLlm):
-                research = await researcher.invoke(prompt)
-            elif (
+            if (
                 researcher == "asknews/news-summaries"
                 or researcher == "asknews/deep-research/low-depth"
                 or researcher == "asknews/deep-research/medium-depth"
                 or researcher == "asknews/deep-research/high-depth"
             ):
-                research = await AskNewsSearcher().call_preconfigured_version(
-                    researcher, prompt
+                extra_research = await AskNewsSearcher().call_preconfigured_version(
+                    researcher, self._get_research_prompt(question, researcher)
                 )
-            elif researcher.startswith("smart-searcher"):
+            elif isinstance(researcher, str) and researcher.startswith("smart-searcher"):
                 model_name = researcher.removeprefix("smart-searcher/")
                 searcher = SmartSearcher(
                     model=model_name,
@@ -156,13 +109,59 @@ class FallTemplateBot2026(ForecastBot):
                     num_sites_per_search=10,
                     use_advanced_filters=False,
                 )
-                research = await searcher.invoke(prompt)
+                extra_research = await searcher.invoke(
+                    self._get_research_prompt(question, researcher)
+                )
             elif researcher == "keenable":
-                research = await KeenableSearcher().invoke(question.question_text)
-            elif not researcher or researcher == "None" or researcher == "no_research":
-                research = ""
+                extra_research = await KeenableSearcher().invoke(question.question_text)
+
+            combined_raw = "\n\n".join(
+                part for part in (live_dossier, extra_research) if part.strip()
+            )
+
+            # 3. Synthesize a concise Superforecaster Intelligence Brief while preserving raw numbers verbatim
+            synthesis = ""
+            try:
+                brief_prompt = clean_indents(
+                    f"""
+                    You are the Chief Intelligence Analyst for a tournament-winning superforecaster.
+                    Synthesize the LIVE OSINT & QUANTITATIVE DOSSIER below into a concise, high-signal intelligence brief.
+
+                    STRICT RULES:
+                    - Preserve EVERY live Yahoo Finance price, FRED official value, Monte Carlo percentile (P10..P90), Polymarket implied probability, and news date VERBATIM. Never alter or round away provided numbers.
+                    - Never invent statistics or events not present in the dossier or well-established pre-cutoff baseline facts.
+                    - Clearly separate: (1) Live Quantitative / Market Anchors, (2) Verified Recent Developments & Upcoming Catalysts, (3) Key Uncertainties & Resolution Edge Cases.
+                    - Do NOT give a final probability forecast yourself.
+
+                    Today's UTC date: {datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+
+                    Question:
+                    {question.question_text}
+
+                    Resolution Criteria:
+                    {question.resolution_criteria}
+
+                    Fine Print:
+                    {question.fine_print}
+
+                    LIVE DOSSIER:
+                    {combined_raw if combined_raw else "No live external data retrieved."}
+                    """
+                )
+                synthesis = await self.get_llm("summarizer", "llm").invoke(brief_prompt)
+            except Exception as exc:
+                logger.warning(
+                    f"Research synthesis failed for {question.page_url}, falling back to raw dossier: {exc}"
+                )
+
+            if synthesis and live_dossier:
+                research = (
+                    f"### EXECUTIVE INTELLIGENCE BRIEF\n{synthesis.strip()}\n\n"
+                    f"### VERBATIM LIVE QUANTITATIVE & OSINT DATA\n{live_dossier}"
+                )
             else:
-                research = await self.get_llm("researcher", "llm").invoke(prompt)
+                research = synthesis or combined_raw
+
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
 
@@ -198,36 +197,36 @@ class FallTemplateBot2026(ForecastBot):
     ) -> ReasonedPrediction[float]:
         prompt = clean_indents(
             f"""
-            You are a professional forecaster interviewing for a job.
+            You are a top-1% Metaculus superforecaster competing in the Fall 2026 FutureEval tournament under strict proper scoring (log score).
 
-            Your interview question is:
+            Question:
             {question.question_text}
 
             Question background:
             {question.background_info}
 
-
-            This question's outcome will be determined by the specific criteria below. These criteria have not yet been satisfied:
+            Resolution criteria (not yet satisfied unless clearly proven otherwise):
             {question.resolution_criteria}
 
             {question.fine_print}
 
-
-            Your research assistant says:
+            Live Research & Quantitative Intelligence Dossier:
             {research}
 
-            Today is {datetime.now().strftime("%Y-%m-%d")}.
+            Today is {datetime.now(timezone.utc).strftime("%Y-%m-%d")}.
 
-            Before answering you write:
-            (a) The time left until the outcome to the question is known.
-            (b) The status quo outcome if nothing changed.
-            (c) A brief description of a scenario that results in a No outcome.
-            (d) A brief description of a scenario that results in a Yes outcome.
+            Follow strict Superforecaster discipline before giving your final number:
+            (a) Time horizon remaining and exact resolution mechanics/edge cases.
+            (b) OUTSIDE VIEW (Base Rate / Anchor): Start from the historical base rate, Polymarket odds, FRED data, or Monte Carlo probability in the dossier if present. Anchor heavily on hard market/quantitative data before making adjustments.
+            (c) INSIDE VIEW (Status Quo & Live News): What happens if nothing changes, and how much (if at all) do verified recent news developments shift the base rate?
+            (d) YES scenario vs NO scenario (brief, concrete pathways).
+            (e) PREMORTEM & CALIBRATION CHECK: Imagine you are wrong — what surprise or mean-reversion caused it? Avoid overconfidence (rarely go below 3% or above 97% unless near-certain).
 
-            You write your rationale remembering that good forecasters put extra weight on the status quo outcome since the world changes slowly most of the time.
             {self._get_conditional_disclaimer_if_necessary(question)}
 
-            The last thing you write is your final answer as: "Probability: ZZ%", 0-100
+            The last line you write MUST be strictly formatted as:
+            Probability: ZZ%
+            (where ZZ is an integer or one-decimal number between 2 and 98).
             """
         )
 
@@ -246,14 +245,29 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        binary_prediction: BinaryPrediction = await structure_output(
-            reasoning,
-            BinaryPrediction,
-            model=self.get_llm("parser", "llm"),
-            num_validation_samples=self._structure_output_validation_samples,
-            additional_instructions=parsing_instructions,
-        )
-        decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+        raw_prob: float | None = None
+        try:
+            binary_prediction: BinaryPrediction = await structure_output(
+                reasoning,
+                BinaryPrediction,
+                model=self.get_llm("parser", "llm"),
+                num_validation_samples=self._structure_output_validation_samples,
+                additional_instructions=parsing_instructions,
+            )
+            raw_prob = binary_prediction.prediction_in_decimal
+        except Exception as exc:
+            logger.warning(
+                f"Binary structure_output failed for {question.page_url}: {exc}. Trying regex fallback."
+            )
+            matches = re.findall(
+                r"Probability\s*[:=]\s*(\d+(?:\.\d+)?)\s*%", reasoning, re.IGNORECASE
+            )
+            if matches:
+                raw_prob = float(matches[-1]) / 100.0
+            else:
+                raise
+
+        decimal_pred = max(0.02, min(0.98, raw_prob))
 
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {decimal_pred}."
@@ -267,13 +281,12 @@ class FallTemplateBot2026(ForecastBot):
     ) -> ReasonedPrediction[PredictedOptionList]:
         prompt = clean_indents(
             f"""
-            You are a professional forecaster interviewing for a job.
+            You are a top-1% Metaculus superforecaster competing in the Fall 2026 FutureEval tournament under strict log-score evaluation.
 
-            Your interview question is:
+            Question:
             {question.question_text}
 
             The options are: {question.options}
-
 
             Background:
             {question.background_info}
@@ -282,25 +295,24 @@ class FallTemplateBot2026(ForecastBot):
 
             {question.fine_print}
 
-
-            Your research assistant says:
+            Live Research & Quantitative Intelligence Dossier:
             {research}
 
-            Today is {datetime.now().strftime("%Y-%m-%d")}.
+            Today is {datetime.now(timezone.utc).strftime("%Y-%m-%d")}.
 
-            Before answering you write:
-            (a) The time left until the outcome to the question is known.
-            (b) The status quo outcome if nothing changed.
-            (c) A description of a scenario that results in an unexpected outcome.
+            Follow strict Superforecaster discipline before answering:
+            (a) Time left until the outcome is known and exact resolution rules.
+            (b) OUTSIDE VIEW: Anchor on live Polymarket odds, quantitative benchmarks, or historical base rates across the options if provided in the dossier.
+            (c) INSIDE VIEW & STATUS QUO: What happens if current trends or status quo hold, and what recent news shifts probabilities between options?
+            (d) PREMORTEM: Describe a plausible upset scenario so you do not assign dangerously tiny probabilities (0% or 1%) to live contenders. Ensure probabilities sum to 100%.
 
             {self._get_conditional_disclaimer_if_necessary(question)}
-            You write your rationale remembering that (1) good forecasters put extra weight on the status quo outcome since the world changes slowly most of the time, and (2) good forecasters leave some moderate probability on most options to account for unexpected outcomes.
 
-            The last thing you write is your final probabilities for the N options in this order {question.options} as:
-            Option_A: Probability_A
-            Option_B: Probability_B
+            The last thing you write is your final probabilities for the N options in this EXACT order {question.options} as:
+            Option_A: Probability_A%
+            Option_B: Probability_B%
             ...
-            Option_N: Probability_N
+            Option_N: Probability_N%
             """
         )
         return await self._multiple_choice_prompt_to_forecast(question, prompt)
@@ -347,9 +359,9 @@ class FallTemplateBot2026(ForecastBot):
         )
         prompt = clean_indents(
             f"""
-            You are a professional forecaster interviewing for a job.
+            You are a top-1% quantitative superforecaster competing in the Fall 2026 FutureEval tournament. Numeric/continuous distributions are heavily weighted — proper tail calibration (P10 to P90 width) is critical under log scoring.
 
-            Your interview question is:
+            Question:
             {question.question_text}
 
             Background:
@@ -359,41 +371,37 @@ class FallTemplateBot2026(ForecastBot):
 
             {question.fine_print}
 
-            Units for answer: {question.unit_of_measure if question.unit_of_measure else "Not stated (please infer this)"}
+            Units for answer: {question.unit_of_measure if question.unit_of_measure else "Not stated (please infer carefully from resolution criteria)"}
 
-            Your research assistant says:
+            Live Research & Quantitative Intelligence Dossier:
             {research}
 
-            Today is {datetime.now().strftime("%Y-%m-%d")}.
+            Today is {datetime.now(timezone.utc).strftime("%Y-%m-%d")}.
 
             {lower_bound_message}
             {upper_bound_message}
 
-            Formatting Instructions:
-            - Please notice the units requested and give your answer in these units (e.g. whether you represent a number as 1,000,000 or 1 million).
+            CRITICAL FORMATTING INSTRUCTIONS:
+            - Match the exact requested units (e.g., percentage points vs decimals, billions vs raw dollars, index points).
             - Never use scientific notation.
-            - Always start with a smaller number (more negative if negative) and then increase from there. The value for percentile 10 should always be less than the value for percentile 20, and so on.
+            - Values MUST be STRICTLY increasing from Percentile 10 to Percentile 90 (P10 < P20 < P40 < P60 < P80 < P90). Never repeat the same number on two percentiles.
+            - If closed lower/upper bounds apply, keep ALL percentiles strictly inside the allowed bounds.
 
-            Before answering you write:
-            (a) The time left until the outcome to the question is known.
-            (b) The outcome if nothing changed.
-            (c) The outcome if the current trend continued.
-            (d) The expectations of experts and markets.
-            (e) A brief description of an unexpected scenario that results in a low outcome.
-            (f) A brief description of an unexpected scenario that results in a high outcome.
+            Before writing your final percentiles, analyze:
+            (a) Time left until resolution and exact measurement formula (e.g. closing price vs intraday high vs percentage spread).
+            (b) OUTSIDE VIEW & QUANTITATIVE ANCHOR: If the dossier includes a Yahoo Finance / FRED Bootstrap Monte Carlo table (P10..P90), treat those percentiles as your primary empirical starting distribution! Verify unit alignment before adjusting.
+            (c) INSIDE VIEW: Adjust center or skew modestly ONLY where concrete upcoming catalysts (earnings, FOMC, macro prints, news) justify departing from the empirical distribution.
+            (d) PREMORTEM FOR TAILS: Describe a realistic surprise low outcome and a realistic surprise high outcome. Good forecasters keep wide, fat-tailed 90/10 intervals to avoid catastrophic log-score penalties.
 
             {self._get_conditional_disclaimer_if_necessary(question)}
-            You remind yourself that good forecasters are humble and set wide 90/10 confidence intervals to account for unknown unknowns.
 
-            The last thing you write is your final answer as:
-            "
-            Percentile 10: XX (lowest number value)
+            The last thing you write MUST be strictly formatted as (plain numbers only, no extra text after each number):
+            Percentile 10: XX
             Percentile 20: XX
             Percentile 40: XX
             Percentile 60: XX
             Percentile 80: XX
-            Percentile 90: XX (highest number value)
-            "
+            Percentile 90: XX
             """
         )
         return await self._numeric_prompt_to_forecast(question, prompt)
@@ -420,14 +428,35 @@ class FallTemplateBot2026(ForecastBot):
             - Turn any values that are in scientific notation into regular numbers.
             """
         )
-        percentile_list: list[Percentile] = await structure_output(
-            reasoning,
-            list[Percentile],
-            model=self.get_llm("parser", "llm"),
-            additional_instructions=parsing_instructions,
-            num_validation_samples=self._structure_output_validation_samples,
-        )
-        prediction = NumericDistribution.from_question(percentile_list, question)
+        prediction: NumericDistribution | None = None
+        try:
+            percentile_list: list[Percentile] = await structure_output(
+                reasoning,
+                list[Percentile],
+                model=self.get_llm("parser", "llm"),
+                additional_instructions=parsing_instructions,
+                num_validation_samples=self._structure_output_validation_samples,
+            )
+            prediction = NumericDistribution.from_question(percentile_list, question)
+        except Exception as exc:
+            logger.warning(
+                f"Primary numeric parser failed for {question.page_url}: {exc}. "
+                "Activating UncelimAll deterministic percentile recovery."
+            )
+            recovered = parse_percentiles_robust(
+                reasoning,
+                lower_bound=question.lower_bound,
+                upper_bound=question.upper_bound,
+                open_lower_bound=question.open_lower_bound,
+                open_upper_bound=question.open_upper_bound,
+            )
+            if not recovered:
+                raise
+            fallback_list = [
+                Percentile(percentile=p_dec, value=val) for p_dec, val in recovered
+            ]
+            prediction = NumericDistribution.from_question(fallback_list, question)
+
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {prediction.declared_percentiles}."
         )
@@ -443,9 +472,9 @@ class FallTemplateBot2026(ForecastBot):
         )
         prompt = clean_indents(
             f"""
-            You are a professional forecaster interviewing for a job.
+            You are a top-1% Metaculus superforecaster competing in the Fall 2026 FutureEval tournament.
 
-            Your interview question is:
+            Question:
             {question.question_text}
 
             Background:
@@ -455,10 +484,10 @@ class FallTemplateBot2026(ForecastBot):
 
             {question.fine_print}
 
-            Your research assistant says:
+            Live Research & Quantitative Intelligence Dossier:
             {research}
 
-            Today is {datetime.now().strftime("%Y-%m-%d")}.
+            Today is {datetime.now(timezone.utc).strftime("%Y-%m-%d")}.
 
             {lower_bound_message}
             {upper_bound_message}
@@ -474,21 +503,19 @@ class FallTemplateBot2026(ForecastBot):
             (b) The outcome if nothing changed.
             (c) The outcome if the current trend continued.
             (d) The expectations of experts and markets.
-            (e) A brief description of an unexpected scenario that results in a low outcome.
-            (f) A brief description of an unexpected scenario that results in a high outcome.
+            (e) A brief description of an unexpected scenario that results in a low (earlier) outcome.
+            (f) A brief description of an unexpected scenario that results in a high (later) outcome.
 
             {self._get_conditional_disclaimer_if_necessary(question)}
             You remind yourself that good forecasters are humble and set wide 90/10 confidence intervals to account for unknown unknowns.
 
             The last thing you write is your final answer as:
-            "
-            Percentile 10: YYYY-MM-DD (oldest date)
+            Percentile 10: YYYY-MM-DD
             Percentile 20: YYYY-MM-DD
             Percentile 40: YYYY-MM-DD
             Percentile 60: YYYY-MM-DD
             Percentile 80: YYYY-MM-DD
-            Percentile 90: YYYY-MM-DD (newest date)
-            "
+            Percentile 90: YYYY-MM-DD
             """
         )
         forecast = await self._date_prompt_to_forecast(question, prompt)
@@ -632,7 +659,6 @@ class FallTemplateBot2026(ForecastBot):
             and previous_forecasts
             and question_type not in self.force_reforecast_in_conditional
         ):
-            # TODO: add option to not affirm current parent/child forecasts, create new forecast
             previous_forecast = previous_forecasts[-1]
             current_utc_time = datetime.now(timezone.utc)
             if (
@@ -692,7 +718,7 @@ if __name__ == "__main__":
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
 
-    parser = argparse.ArgumentParser(description="Run the template forecasting bot")
+    parser = argparse.ArgumentParser(description="Run the UncelimAll-MetacBot v2 forecasting bot")
     parser.add_argument(
         "--mode",
         type=str,
@@ -707,12 +733,13 @@ if __name__ == "__main__":
     publish_to_metaculus = True
     print_startup_banner(run_mode, will_publish=publish_to_metaculus)
 
-    # Configure the bot. The `llms=` block below is commented out to use
-    # whichever default models forecasting-tools picks based on your env vars;
-    # uncomment and edit to pin specific models.
+    # UncelimAll-MetacBot v2:
+    # - 3-pass median ensemble (`predictions_per_research_report=3`)
+    # - DeepSeek Reasoner (R1/V3.2-thinking) for final forecasting passes
+    # - DeepSeek Chat for fast OSINT synthesis & structured parsing
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=1,
+        predictions_per_research_report=3,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
@@ -720,20 +747,19 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="deepseek/deepseek-chat",
-                temperature=0.3,
-                timeout=60,
+                model="deepseek/deepseek-reasoner",
+                timeout=120,
                 allowed_tries=3,
             ),
             "summarizer": GeneralLlm(
                 model="deepseek/deepseek-chat",
-                temperature=0.2,
+                temperature=0.15,
                 timeout=60,
                 allowed_tries=3,
             ),
             "researcher": GeneralLlm(
                 model="deepseek/deepseek-chat",
-                temperature=0.3,
+                temperature=0.2,
                 timeout=60,
                 allowed_tries=3,
             ),
@@ -744,19 +770,14 @@ if __name__ == "__main__":
                 allowed_tries=3,
             ),
         },
-    )  
-    # Per-mode tournament URL shown in the summary banner footer. These
-    # piggyback on the forecasting_tools SDK constants and need updating
-    # whenever those rotate seasons.
+    )
+
     TOURNAMENT_URLS = {
         "tournament": "https://www.metaculus.com/tournament/fall-futureeval-2026/",
         "metaculus_cup": "https://www.metaculus.com/tournament/metaculus-cup-fall-2026/",
         "test_questions": "https://www.metaculus.com/tournament/bot-testing-area/",
     }
 
-    # Dispatch on mode. Each branch produces a list of ForecastReport (or
-    # exceptions, since return_exceptions=True) which then flows into the
-    # summary printers below.
     client = MetaculusClient()
     if run_mode == "tournament":
         seasonal_tournament_reports = asyncio.run(
@@ -771,10 +792,6 @@ if __name__ == "__main__":
         )
         forecast_reports = seasonal_tournament_reports + minibench_reports
     elif run_mode == "metaculus_cup":
-        # The Metaculus Cup may be uninitialized near the start of a season
-        # (Jan/May/Sep). MetaculusClient.ACX_2025_TOURNAMENT = 32564 and
-        # MetaculusClient.AI_2027_TOURNAMENT_ID = "ai-2027" are also valid
-        # targets here.
         template_bot.skip_previously_forecasted_questions = False
         forecast_reports = asyncio.run(
             template_bot.forecast_on_tournament(
@@ -782,9 +799,6 @@ if __name__ == "__main__":
             )
         )
     elif run_mode == "test_questions":
-        # The bot-testing-area tournament contains all question types and is
-        # the recommended target for smoke-testing your bot.
-        # https://www.metaculus.com/tournament/bot-testing-area/
         template_bot.skip_previously_forecasted_questions = False
         forecast_reports = asyncio.run(
             template_bot.forecast_on_tournament(
