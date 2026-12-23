@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 23.12.2026 19:47
+- **Son Güncelleme:** 23.12.2026 23:54
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 24
@@ -465,25 +465,25 @@
 
 ---
 
-## #24 — BioWeb-LeakGuard: Remote Web Search History & PII Risk Audit API
-- **Kategori:** Privacy-Tech / Micro-SaaS API | **Temas:** `SIFIR_KONTAK` | **Bölge:** `GLOBAL`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 23.12.2026 19:47
-- **Potansiyel Gelir:** 12. Ay Ort. $2,248/ay · 12 Ay Medyan $14,672
+## #24 — CarbonHazel-EUDR Carbon Footprint Micro-API
+- **Kategori:** Karadeniz Tarım & AB Uyum Otomasyonu | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 23.12.2026 23:54
+- **Potansiyel Gelir:** 12. Ay Ort. $2,814/ay · 12 Ay Medyan $19,000
 - **Tahsilat Kanalı:** LemonSqueezy / Stripe
 
-**⚙️ Mekanik:** Kurumsal ve bireysel uç nokta kullanıcılarının web arama geçmişi ve uzak servis sağlayıcı loglarındaki gizli veri sızıntılarını (PII ve hassas niyet analizi) otonom olarak tarayan, API başına ücretlendirilen sıfır-kontak bir güvenlik mikro-servisi.
+**⚙️ Mekanik:** Karadeniz bölgesindeki fındık aracıları ve ihracatçılarının, AB'nin katı EUDR (Ormansızlaşma) ve skope-3 karbon emisyonu yasalarına uyumu için tarla koordinatlarını ve uydu verilerini işleyerek otomatik 'Dijital Karbon ve Menşe Uygunluk Sertifikası' üreten sıfır-kontak mikro-API servisi.
 
-**📡 Pazar İstihbaratı:** 2026 ArXiv güncel araştırmaları ('Private Information Disclosure from Web Searches'), uzak sunucu veri sızıntılarının ve web geçmişi mahremiyet ihlallerinin kurumsal denetim bütçelerinde en hızlı büyüyen compliance kalemi olduğunu kanıtlamaktadır.
+**📡 Pazar İstihbaratı:** 2026 itibarıyla AB Yeşil Mutabakatı ve EUDR regülasyonları tam devreye girmiş olup, Türk fındık ihracatçısı her parti için dijital izlenebilirlik ve karbon ayak izi belgesi sunmak zorundadır.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Büyük tarayıcı sağlayıcılarının (Google/Brave) yerleşik gizlilik araçlarıyla doğrudan rekabet etmesi. 2) Kullanıcıların harici bir API'ye arama geçmişi verisi gönderme konusunda aşırı güvenlik kaygısı duyması.
+**😈 Şeytanın Avukatı (Eleştiri):** 1) Türk fındık üreticileri ve tüccarları bu karmaşık teknik API'yi doğrudan kullanmak yerine geleneksel yöntemlerle çalışmayı seçebilir. 2) Uydu veri maliyetleri (Planet/Sentinel API) ilk aşamada brüt marjı baskılayabilir.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Verileri dışarı aktarmadan tarayıcı uzantısı içinde (Client-side WASM) yerel işleme modeliyle çalışacak ve sonuçları anonim hash olarak doğrulayan sıfır-bilgi (Zero-Knowledge) mimarisine geçiş.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** API yerine tamamen web tabanlı, Excel yükle-indir mantığıyla çalışan 'Tek-Tıkla EUDR Raporu' arayüzüne geçilerek sıfır-kontak deneyim sağlanmış, uydu maliyetleri önbellekleme (caching) ile optimize edilmiştir.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $1,885 (Kâr %100) → V2 Evrim Sonrası Medyan $14,672 (+$12,787 artış, P10 $9,932 / P90 $19,731, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$1114` · Medyan (P50) `$1885` · P90 `$2724` · Kâr Olasılığı `%100` · Skor `95/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$9932` · Medyan (P50) `$14672` · P90 `$19731` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2248/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,677 (Kâr %100) → V2 Evrim Sonrası Medyan $19,000 (+$16,323 artış, P10 $12,737 / P90 $25,669, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1649` · Medyan (P50) `$2677` · P90 `$3809` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$12737` · Medyan (P50) `$19000` · P90 `$25669` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2814/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** WASM tabanlı basit bir arama geçmişi PII tarama motorunun MVP prototipini GitHub üzerinde açık kaynak iskelet olarak yayınlamak.
+**🎯 Somut İlk Adım:** Sentinel-2 açık kaynak uydu verileriyle Ordu/Giresun bölgesinde pilot bir fındık tarlasının karbon yoğunluğunu hesaplayan basit bir Python betiği yaz.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
