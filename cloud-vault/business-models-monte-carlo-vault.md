@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 23.12.2026 12:48
+- **Son Güncelleme:** 23.12.2026 17:10
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 24
@@ -465,25 +465,24 @@
 
 ---
 
-## #24 — BioChar-CarbonCredit Micro-Verify (BlackSea-BioChar)
-- **Kategori:** Karadeniz Tarımsal Yan Ürün & Karbon Kredisi Doğrulama API | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 23.12.2026 12:48
-- **Potansiyel Gelir:** 12. Ay Ort. $5,362/ay · 12 Ay Medyan $35,229
-- **Tahsilat Kanalı:** Stripe & LemonSqueezy
+## #24 — HazalVessel-Registry: Karadeniz Liman Otonom Tonaj-Vergi Optimizasyonu
+- **Kategori:** Denizcilik Lojistiği / FinTech | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 23.12.2026 17:10
+- **Potansiyel Gelir:** 12. Ay Ort. $2,428/ay · 12 Ay Medyan $15,922
+- **Tahsilat Kanalı:** LemonSqueezy (Global) / IBAN (Yerel)
 
-**⚙️ Mekanik:** Ordu ve Giresun bölgesindeki fındık kabuğu atıklarının piroliz yöntemiyle biochar'a (biyokömür) dönüştürülme sürecini, yerel üreticilerin yüklediği sayaç ve ağırlık verileriyle otonom olarak doğrulayan ve uluslararası gönüllü karbon piyasaları (VCM) için ISO standardında sertifika üreten mikro-SaaS.
+**⚙️ Mekanik:** Karadeniz limanlarına giriş yapan orta ölçekli ticari gemilerin draft ölçümleri ve otonom yük manifestosu verilerini, güncel liman vergileri ve 2026 lojistik regülasyonlarıyla kıyaslayarak 'en düşük liman maliyeti/en hızlı gümrükleme' rotasını sağlayan otomatik dashboard aboneliği.
 
-**📡 Pazar İstihbaratı:** 2026 AB Yeşil Mutabakatı ve Sınarda Karbon Düzenleme Mekanizması (SKDM) kapsamında, tarımsal atık yönetimi ve biochar karbon kredisi üretimi, Avrupa'daki aracı firmalar tarafından yüksek primle satın alınmakta ve doğrulama maliyetleri %40 artmıştır.
+**📡 Pazar İstihbaratı:** 2026 itibarıyla Karadeniz havzasındaki jeopolitik riskler nedeniyle sigorta ve liman operasyonel maliyetlerinde %35 artış öngörülüyor. Liman optimizasyon yazılımları genellikle 'Enterprise' seviyesinde olup, 5-10 gemilik filoları olan KOBİ'ler için uygun API-first çözümler bulunmuyor.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Türk fındık üreticileri İngilizce arayüze ve karbon piyasası bürokrasisine tamamen yabancıdır, doğrudan satış imkansızdır. 2) Fiziksel piroliz tesislerinin resmi karbon kayıt defterine (Verra/Gold Standard) entegrasyonu hukuki engellere takılabilir.
+**😈 Şeytanın Avukatı (Eleştiri):** 1. Veri kalitesi sorunu: Limanlardan gerçek zamanlı veri çekmek teknik olarak API erişimi engellerine takılabilir. 2. Güven eksikliği: Lojistik şirketleri, otonom bir sistemin verdiği rotasyon tavsiyesine manuel onay olmadan güvenip maliyetlerini riske atmazlar.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Doğrudan çiftçiyle uğraşmak yerine, Karadeniz bölgesindeki orta ölçekli fındık kırma ve işleme fabrikalarının (entegre tesisler) zaten topladığı atık verilerini API üzerinden çekip, aracı ihracatçılara 'Sıfır Karbon Fındık' beyaz etiketli doğrulama raporu olarak satan B2B entegratör modeline geçildi.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** V2: Sadece veri sağlamakla kalmıyor, 'Otomatik Liman İtiraz Robotu' ekleniyor. Eğer sistem liman vergisinde bir hesaplama hatası veya 'anomali' tespit ederse, doğrudan gümrük müşavirliği portalına otomatik taslak dilekçe/itiraz formu üreten bir agent eklenerek değer önerisi 'bilgiden' 'nakit tasarrufuna' evriliyor.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $4,488 (Kâr %100) → V2 Evrim Sonrası Medyan $35,229 (+$30,741 artış, P10 $24,186 / P90 $46,780, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$2890` · Medyan (P50) `$4488` · P90 `$6207` · Kâr Olasılığı `%100` · Skor `97/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$24186` · Medyan (P50) `$35229` · P90 `$46780` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$5362/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,659 (Kâr %100) → V2 Evrim Sonrası Medyan $15,922 (+$13,263 artış, P10 $10,888 / P90 $21,571, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1603` · Medyan (P50) `$2659` · P90 `$3859` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$10888` · Medyan (P50) `$15922` · P90 `$21571` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2428/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Bölgedeki 3 büyük fındık işleme tesisinin atık bertaraf kapasitesini inceleyen basit bir web tabanlı hesaplama aracı (calculator) yayına almak.
-**🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
+**🎯 Somut İlk Adım:** Karadeniz limanlarına (Samsun, Trabzon, Hopa) giriş yapan son 30 günün gemi trafik verisini (AIS) Python ile scrap edip, liman masraf kalemleriyle basit bir Excel/JSON karşılaştırma tablosu oluşturarak ilk 'verimlilik kaybı' raporunu taslakla.
 
 ---
