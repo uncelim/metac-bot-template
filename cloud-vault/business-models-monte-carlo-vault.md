@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 24.12.2026 18:37
+- **Son Güncelleme:** 24.12.2026 21:16
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 25
@@ -488,25 +488,25 @@
 
 ---
 
-## #25 — Biochar-Chain: Karadeniz Tarımsal Atık Pyrolysis Karbon Kredisi Doğrulama ve Tokenizasyon API'si
-- **Kategori:** ClimateTech & Veri Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 24.12.2026 18:37
-- **Potansiyel Gelir:** 12. Ay Ort. $5,300/ay · 12 Ay Medyan $34,844
-- **Tahsilat Kanalı:** LemonSqueezy & Stripe (Global Alıcılar) / Yerel Kurumlar için IBAN
+## #25 — BlackSea-AflatoxinOptic: Karadeniz Fındık Küf & Spektral Nem Doğrulama API'si
+- **Kategori:** AgriTech & Gıda Güvenliği Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 24.12.2026 21:16
+- **Potansiyel Gelir:** 12. Ay Ort. $2,960/ay · 12 Ay Medyan $19,967
+- **Tahsilat Kanalı:** LemonSqueezy / Yerel IBAN (B2B API Kredi Modeli)
 
-**⚙️ Mekanik:** Karadeniz bölgesindeki fındık zurufu (kabuğu) ve çay atıklarının pyrolysis süreçlerinden geçirilerek biokömür (biochar) üretilmesini ve bu süreçteki karbon tutulumunun IoT sensör verileri + uydu görüntüleri ile otonom olarak doğrulanıp uluslararası karbon borsaları (Puro.earth vb.) için denetlenebilir raporlar üreten sıfır-kontak bir veri API'sidir.
+**⚙️ Mekanik:** Ordu ve Giresun'daki fındık tüccarlarının ve laboratuvarların mobil cihazlarıyla çektiği çuval içi fındık tanesi optik görüntülerinden, spektral renk dağılımı ve nem şüphesi analizi yaparak anlık aflatoksin/küf riski skoru üreten ve EUDR uyumlu rapor PDF'i dönen sıfır-kontak API.
 
-**📡 Pazar İstihbaratı:** 2026 yılı itibarıyla AB'nin Sınırda Karbon Düzenleme Mekanizması (SKDM) ve gönüllü karbon piyasalarında tarımsal atık bazlı biokömür sertifikasyonuna olan talep %300 artmış olup, üreticilerin manuel denetim maliyetleri çok yüksektir.
+**📡 Pazar İstihbaratı:** Avrupa Birliği'nin sıkılaşan gıda güvenliği ve spektral veri denetimleri, Karadeniz bölgesindeki fındık ihracatçılarının laboratuvar test maliyetlerini ve bekleme sürelerini (günlük binlerce ton ihracatta darboğaz) kritik seviyeye taşımıştır.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1. Küçük fındık üreticileri veya kooperatifler karbon kredisi süreçlerinin karmaşıklığından dolayı sisteme veri girmeye üşenir ve churn yüksek olur. 2. Uluslararası standart belirleyici kurumların (Verra/Puro) API entegrasyonu ve validasyon süreçleri uzun hukuki süreçler gerektirebilir.
+**😈 Şeytanın Avukatı (Eleştiri):** 1) Görüntü işleme modellerinin telefon kameralarındaki ışık ve açı farklarından ötürü yanlış pozitif (false positive) verme riski çok yüksektir. 2) Bölgesel tüccarlar yeni bir yazılıma önyargıyla yaklaşabilir ve geleneksel 'gözle muayene' alışkanlığından vazgeçmeyebilir.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** V1'deki manuel veri girişini tamamen ortadan kaldırarak, yerel kantar ve fındık işleme tesislerinin mevcut otomasyon sistemlerine / e-fatura akışlarına gömülü 'Zero-Click' sensör okuyucu mini Python betiği entegre edildi. Fiyatlandırma işlem başına komisyon modeline çevrilerek giriş bariyeri sıfırlandı.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** API'ye otomatik bir 'Görüntü Kalite Kontrolü' (Işık ve netlik filtresi) katmanı eklenerek hatalı fotoğrafların analize girmesi engellenmiş; fiyatlandırma sorgu başı micro-pay (kredi kartıyla anında kontör yükleme) modeliyle insan müdahalesine gerek kalmadan otomatize edilmiştir.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $4,887 (Kâr %100) → V2 Evrim Sonrası Medyan $34,844 (+$29,957 artış, P10 $23,683 / P90 $46,882, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$3099` · Medyan (P50) `$4887` · P90 `$6867` · Kâr Olasılığı `%100` · Skor `98/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$23683` · Medyan (P50) `$34844` · P90 `$46882` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$5300/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,732 (Kâr %100) → V2 Evrim Sonrası Medyan $19,967 (+$17,235 artış, P10 $13,550 / P90 $26,843, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1698` · Medyan (P50) `$2732` · P90 `$3890` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$13550` · Medyan (P50) `$19967` · P90 `$26843` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2960/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Bugün 2 saatte, açık kaynaklı pyrolysis sıcaklık/kütle veri setlerini işleyen temel bir FastAPI uç noktası (endpoint) yaz ve GitHub üzerinde açık kaynaklı bir iskelet yayınla.
+**🎯 Somut İlk Adım:** Python ve OpenCV kullanarak telefon kamerasıyla çekilen örnek fındık tanesi görüntülerinden renk histogramı çıkaran temel bir prototip betik yazıp, FastAPI ile local endpoint ayağa kaldırmak.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
