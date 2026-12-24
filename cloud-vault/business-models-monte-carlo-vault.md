@@ -1,9 +1,9 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 24.12.2026 21:16
+- **Son Güncelleme:** 24.12.2026 23:07
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
-- **Toplam Tekil (Tekrarsız) Model Sayısı:** 25
+- **Toplam Tekil (Tekrarsız) Model Sayısı:** 24
 - **Bulut Dosya Linki:** https://github.com/uncelim/metac-bot-template/blob/main/cloud-vault/business-models-monte-carlo-vault.md
 
 ---
@@ -484,29 +484,6 @@
   - *V2 (Eleştiri+Evrim Sonrası):* P10 `$10656` · Medyan (P50) `$15918` · P90 `$21495` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2414/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
 **🎯 Somut İlk Adım:** Python kullanarak Sentinel-2 uydu verilerinden Ordu/Giresun fındık bahçelerindeki yeşil kütle indeksini (NDVI) çeken ve basit bir karbon emilim tahmini yapan prototip betiği yaz.
-**🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
-
----
-
-## #25 — BlackSea-AflatoxinOptic: Karadeniz Fındık Küf & Spektral Nem Doğrulama API'si
-- **Kategori:** AgriTech & Gıda Güvenliği Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 24.12.2026 21:16
-- **Potansiyel Gelir:** 12. Ay Ort. $2,960/ay · 12 Ay Medyan $19,967
-- **Tahsilat Kanalı:** LemonSqueezy / Yerel IBAN (B2B API Kredi Modeli)
-
-**⚙️ Mekanik:** Ordu ve Giresun'daki fındık tüccarlarının ve laboratuvarların mobil cihazlarıyla çektiği çuval içi fındık tanesi optik görüntülerinden, spektral renk dağılımı ve nem şüphesi analizi yaparak anlık aflatoksin/küf riski skoru üreten ve EUDR uyumlu rapor PDF'i dönen sıfır-kontak API.
-
-**📡 Pazar İstihbaratı:** Avrupa Birliği'nin sıkılaşan gıda güvenliği ve spektral veri denetimleri, Karadeniz bölgesindeki fındık ihracatçılarının laboratuvar test maliyetlerini ve bekleme sürelerini (günlük binlerce ton ihracatta darboğaz) kritik seviyeye taşımıştır.
-
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Görüntü işleme modellerinin telefon kameralarındaki ışık ve açı farklarından ötürü yanlış pozitif (false positive) verme riski çok yüksektir. 2) Bölgesel tüccarlar yeni bir yazılıma önyargıyla yaklaşabilir ve geleneksel 'gözle muayene' alışkanlığından vazgeçmeyebilir.
-
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** API'ye otomatik bir 'Görüntü Kalite Kontrolü' (Işık ve netlik filtresi) katmanı eklenerek hatalı fotoğrafların analize girmesi engellenmiş; fiyatlandırma sorgu başı micro-pay (kredi kartıyla anında kontör yükleme) modeliyle insan müdahalesine gerek kalmadan otomatize edilmiştir.
-
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,732 (Kâr %100) → V2 Evrim Sonrası Medyan $19,967 (+$17,235 artış, P10 $13,550 / P90 $26,843, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$1698` · Medyan (P50) `$2732` · P90 `$3890` · Kâr Olasılığı `%100` · Skor `96/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$13550` · Medyan (P50) `$19967` · P90 `$26843` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2960/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
-
-**🎯 Somut İlk Adım:** Python ve OpenCV kullanarak telefon kamerasıyla çekilen örnek fındık tanesi görüntülerinden renk histogramı çıkaran temel bir prototip betik yazıp, FastAPI ile local endpoint ayağa kaldırmak.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
