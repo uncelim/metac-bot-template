@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 23.12.2026 23:54
+- **Son Güncelleme:** 24.12.2026 09:40
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 24
@@ -465,25 +465,25 @@
 
 ---
 
-## #24 — CarbonHazel-EUDR Carbon Footprint Micro-API
-- **Kategori:** Karadeniz Tarım & AB Uyum Otomasyonu | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 23.12.2026 23:54
-- **Potansiyel Gelir:** 12. Ay Ort. $2,814/ay · 12 Ay Medyan $19,000
-- **Tahsilat Kanalı:** LemonSqueezy / Stripe
+## #24 — BlackSeaBiochar-CarbonCredit API
+- **Kategori:** Karadeniz Tarımsal Biyokömür ve Gönüllü Karbon Kredisi Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 24.12.2026 09:40
+- **Potansiyel Gelir:** 12. Ay Ort. $2,414/ay · 12 Ay Medyan $15,918
+- **Tahsilat Kanalı:** LemonSqueezy / Yerel IBAN Kurumsal Fatura
 
-**⚙️ Mekanik:** Karadeniz bölgesindeki fındık aracıları ve ihracatçılarının, AB'nin katı EUDR (Ormansızlaşma) ve skope-3 karbon emisyonu yasalarına uyumu için tarla koordinatlarını ve uydu verilerini işleyerek otomatik 'Dijital Karbon ve Menşe Uygunluk Sertifikası' üreten sıfır-kontak mikro-API servisi.
+**⚙️ Mekanik:** Ordu ve Giresun bölgesindeki fındık kabuğu atıklarını piroliz tesislerinde işleyerek biyokömür üreten küçük üreticilerin, karbon tutulum oranlarını uydu görüntüleri ve IoT sensör verileriyle otomatize biçimde hesaplayıp uluslararası gönüllü karbon borsalarına (Verra/Gold Standard formatına uygun) doğrulanmış API raporu üreten sıfır-kontak mikro-SaaS.
 
-**📡 Pazar İstihbaratı:** 2026 itibarıyla AB Yeşil Mutabakatı ve EUDR regülasyonları tam devreye girmiş olup, Türk fındık ihracatçısı her parti için dijital izlenebilirlik ve karbon ayak izi belgesi sunmak zorundadır.
+**📡 Pazar İstihbaratı:** 2026 AB Yeşil Mutabakatı ve CBAM (Sınırda Karbon Düzenleme Mekanizması) kapsamında, Karadeniz bölgesindeki tarımsal atık yönetimi ve karbon kredisi sertifikasyonu yerel üreticiler için zorunlu ve yüksek primli bir gelir kapısı haline gelmiştir.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Türk fındık üreticileri ve tüccarları bu karmaşık teknik API'yi doğrudan kullanmak yerine geleneksel yöntemlerle çalışmayı seçebilir. 2) Uydu veri maliyetleri (Planet/Sentinel API) ilk aşamada brüt marjı baskılayabilir.
+**😈 Şeytanın Avukatı (Eleştiri):** 1) Küçük fındık üreticileri karbon piyasalarının bürokratik karmaşasını ve dijital araçları kullanmaktan uzaktır; satış yapamayabilirler. 2) Uydu tabanlı karbon doğrulama algoritmalarının veri kalibrasyonu yerel şartlarda sapma gösterebilir.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** API yerine tamamen web tabanlı, Excel yükle-indir mantığıyla çalışan 'Tek-Tıkla EUDR Raporu' arayüzüne geçilerek sıfır-kontak deneyim sağlanmış, uydu maliyetleri önbellekleme (caching) ile optimize edilmiştir.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Doğrudan çiftçiyle uğraşmak yerine sistemi bölgesel fındık tüccarlarına ve piroliz tesislerine B2B API olarak konumlandırmak; tesislerin kendi tedarik zincirindeki karbon kredisini tek tıkla uluslararası alıcılara listeleyeceği 'White-label Kur-Kazan' modülüne geçmek.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,677 (Kâr %100) → V2 Evrim Sonrası Medyan $19,000 (+$16,323 artış, P10 $12,737 / P90 $25,669, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$1649` · Medyan (P50) `$2677` · P90 `$3809` · Kâr Olasılığı `%100` · Skor `96/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$12737` · Medyan (P50) `$19000` · P90 `$25669` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2814/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,673 (Kâr %100) → V2 Evrim Sonrası Medyan $15,918 (+$13,245 artış, P10 $10,656 / P90 $21,495, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1579` · Medyan (P50) `$2673` · P90 `$3864` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$10656` · Medyan (P50) `$15918` · P90 `$21495` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2414/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Sentinel-2 açık kaynak uydu verileriyle Ordu/Giresun bölgesinde pilot bir fındık tarlasının karbon yoğunluğunu hesaplayan basit bir Python betiği yaz.
+**🎯 Somut İlk Adım:** Python kullanarak Sentinel-2 uydu verilerinden Ordu/Giresun fındık bahçelerindeki yeşil kütle indeksini (NDVI) çeken ve basit bir karbon emilim tahmini yapan prototip betiği yaz.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
