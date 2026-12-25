@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 25.12.2026 16:50
+- **Son Güncelleme:** 25.12.2026 16:56
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 25
@@ -488,25 +488,25 @@
 
 ---
 
-## #25 — Biochar-Chain EUDR Micro-Registry
-- **Kategori:** Karadeniz Tarım & Yeşil Sertifikasyon Otomasyonu | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 16:50
-- **Potansiyel Gelir:** 12. Ay Ort. $2,255/ay · 12 Ay Medyan $14,716
-- **Tahsilat Kanalı:** LemonSqueezy / Yerel IBAN
+## #25 — Biochar-DryerTelemetry: Karadeniz Fındık Kabuğu Biyokömür ve Kurutma Proses Isı Veri API'si
+- **Kategori:** Endüstriyel IoT & Sürdürülebilirlik Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 16:56
+- **Potansiyel Gelir:** 12. Ay Ort. $3,764/ay · 12 Ay Medyan $24,687
+- **Tahsilat Kanalı:** LemonSqueezy / Stripe
 
-**⚙️ Mekanik:** Karadeniz bölgesindeki fındık ve biyokütle üreticilerinin ormansızlaşma karşıtı (EUDR) uyumluluk veri paketlerini, uydu koordinatları ve toprak karbon verilerini birleştirerek otomatik API üzerinden küresel aracı tüccarlara satan sıfır-dokunuşluk mikro-SaaS.
+**⚙️ Mekanik:** Ordu ve Giresun'daki fındık kırma/kurutma tesislerinin biyokömür (biochar) dönüşüm fırınlarındaki sıcaklık ve gaz emisyon verilerini Modbus üzerinden okuyup, AB karbon sınır ver vergisi (CBAM) uyumlu dijital sertifika üreten sıfır-kontak API katmanı.
 
-**📡 Pazar İstihbaratı:** 2026 yılı itibarıyla Avrupa Birliği'nin sıkılaştırılmış EUDR regülasyonları, Karadenizli fındık ihracatçılarının hektar bazlı parsel doğrulama maliyetlerini aylık binlerce euroya çıkardı ve otomatik kök-neden veri paketlerine acil talep doğurdu.
+**📡 Pazar İstihbaratı:** Avrupa Birliği'nin Karbon Sınırda Düzenleme Mekanizması (CBAM) kapsamında tarımsal atık bazlı biyokömür ihracatçılarından otonom ısı ve emisyon loglama doğrulaması talep etmesi.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Tarım kooperatiflerinin ve küçük üreticilerin resmi koordinat verilerini dijital ortama aktarmada direnç göstermesi. 2) Resmi AB otoritelerinin veri formatı standartlarını ani değiştirmesi durumunda API'nin çökme riski.
+**😈 Şeytanın Avukatı (Eleştiri):** 1) Geleneksel fındık tüccarları ve tesis sahipleri dijital API veya abonelik mantığına tamamen yabancıdır, satış yapamazsınız. 2) Fabrikalardaki eski tip PLC ve endüstriyel panolardan Modbus/TCP verisi çekmek donanımsal uyumsuzluklar yüzünden kaosa döner.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Üreticilerle tek tek görüşmek yerine doğrudan fındık kırma fabrikalarının ERP sistemlerine web-hook ile gömülü çalışan, çuval barkodundan otonom EUDR raporu üreten $49/aylık self-servis SaaS modeline dönüştürüldü.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Donanım entegrasyonunu unutup, tesislerin zaten kullandığı mevcut termo-çift log CSV dosyalarını sisteme sürükle-bırak ile yükleyip anında CBAM-ready İngilizce denetim raporu veren 'Sıfır Donanım' web arayüzüne evriltildi. Ödeme LemonSqueezy üzerinden rapor başı kontörle alınır.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,322 (Kâr %100) → V2 Evrim Sonrası Medyan $14,716 (+$12,394 artış, P10 $9,975 / P90 $19,708, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$1417` · Medyan (P50) `$2322` · P90 `$3344` · Kâr Olasılığı `%100` · Skor `95/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$9975` · Medyan (P50) `$14716` · P90 `$19708` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2255/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $3,007 (Kâr %100) → V2 Evrim Sonrası Medyan $24,687 (+$21,680 artış, P10 $16,675 / P90 $33,591, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1849` · Medyan (P50) `$3007` · P90 `$4255` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$16675` · Medyan (P50) `$24687` · P90 `$33591` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$3764/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Qgis ve açık kaynaklı uydu verileri kullanarak Ordu/Giresun bölgesinden örnek 10 parselin EUDR uygunluk JSON şablonunu oluşturup GitHub üzerinden ücretsiz bir test aracı yayınlamak.
+**🎯 Somut İlk Adım:** Python ile basit bir CSV parser ve otomatik PDF CBAM rapor jeneratörü yazıp, Ordu'daki 5 fındık kırma tesisine demo e-posta göndermek.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
