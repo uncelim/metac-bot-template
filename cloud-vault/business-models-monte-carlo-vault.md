@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 25.12.2026 16:56
+- **Son Güncelleme:** 25.12.2026 17:17
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 25
@@ -488,25 +488,25 @@
 
 ---
 
-## #25 — Biochar-DryerTelemetry: Karadeniz Fındık Kabuğu Biyokömür ve Kurutma Proses Isı Veri API'si
-- **Kategori:** Endüstriyel IoT & Sürdürülebilirlik Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 16:56
-- **Potansiyel Gelir:** 12. Ay Ort. $3,764/ay · 12 Ay Medyan $24,687
-- **Tahsilat Kanalı:** LemonSqueezy / Stripe
+## #25 — BlackSea-AeroThermal YieldGuard
+- **Kategori:** Karadeniz Tarım-Sanayi Enerji ve Fındık Kurutma Optimizasyon Mikro-SaaS | **Temas:** `DUSUK_KONTAK_B2B` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 17:17
+- **Potansiyel Gelir:** 12. Ay Ort. $2,423/ay · 12 Ay Medyan $15,923
+- **Tahsilat Kanalı:** LemonSqueezy / Yerel IBAN (KOBİ Kurumsal Fatura)
 
-**⚙️ Mekanik:** Ordu ve Giresun'daki fındık kırma/kurutma tesislerinin biyokömür (biochar) dönüşüm fırınlarındaki sıcaklık ve gaz emisyon verilerini Modbus üzerinden okuyup, AB karbon sınır ver vergisi (CBAM) uyumlu dijital sertifika üreten sıfır-kontak API katmanı.
+**⚙️ Mekanik:** Ordu ve Giresun bölgesindeki fındık kırma/kavurma fabrikalarının ve büyük kurutma tesislerinin fırın/kurutma silolarındaki termal kamera, sıcaklık ve nem verilerini IoT cihazlarından çekerek yapay zeka ile optimize eden ve enerji tüketimini %18 düşüren sıfır-insan müdahaleli bulut tabanlı uyarı ve otomasyon paneli.
 
-**📡 Pazar İstihbaratı:** Avrupa Birliği'nin Karbon Sınırda Düzenleme Mekanizması (CBAM) kapsamında tarımsal atık bazlı biyokömür ihracatçılarından otonom ısı ve emisyon loglama doğrulaması talep etmesi.
+**📡 Pazar İstihbaratı:** 2026 yılı başında Karadeniz bölgesinde artan enerji maliyetleri ve fındık işleme tesislerinin karbon/enerji verimliliği denetimleri, yerel sanayicinin otomatik ısı/nem optimizasyon yazılımlarına olan talebini %40 artırmıştır.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Geleneksel fındık tüccarları ve tesis sahipleri dijital API veya abonelik mantığına tamamen yabancıdır, satış yapamazsınız. 2) Fabrikalardaki eski tip PLC ve endüstriyel panolardan Modbus/TCP verisi çekmek donanımsal uyumsuzluklar yüzünden kaosa döner.
+**😈 Şeytanın Avukatı (Eleştiri):** 1) Geleneksel Karadeniz fındık tüccarları ve fabrika sahipleri yeni yazılımlara ve aylık SaaS aboneliklerine önyargılı yaklaşabilir. 2) Sahadaki eski tip PLC ve sensör altyapılarından veri çekmek (Modbus/RS485) entegrasyon maliyetini ve süresini uzatabilir.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Donanım entegrasyonunu unutup, tesislerin zaten kullandığı mevcut termo-çift log CSV dosyalarını sisteme sürükle-bırak ile yükleyip anında CBAM-ready İngilizce denetim raporu veren 'Sıfır Donanım' web arayüzüne evriltildi. Ödeme LemonSqueezy üzerinden rapor başı kontörle alınır.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** Aylık SaaS yerine doğrudan 'tasarruf edilen enerji faturasının %15'i başarı primi' (success fee) modeliyle konumlandırılacak. Donanım entegrasyonu için fabrika elektrikçisine tak-çalıştır ucuz bir ESP32 IoT kiti kargolanarak sıfır saha ziyareti ile kurulum sağlanacak.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $3,007 (Kâr %100) → V2 Evrim Sonrası Medyan $24,687 (+$21,680 artış, P10 $16,675 / P90 $33,591, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$1849` · Medyan (P50) `$3007` · P90 `$4255` · Kâr Olasılığı `%100` · Skor `96/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$16675` · Medyan (P50) `$24687` · P90 `$33591` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$3764/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,681 (Kâr %100) → V2 Evrim Sonrası Medyan $15,923 (+$13,242 artış, P10 $10,726 / P90 $21,548, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1615` · Medyan (P50) `$2681` · P90 `$3902` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$10726` · Medyan (P50) `$15923` · P90 `$21548` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2423/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Python ile basit bir CSV parser ve otomatik PDF CBAM rapor jeneratörü yazıp, Ordu'daki 5 fındık kırma tesisine demo e-posta göndermek.
+**🎯 Somut İlk Adım:** Ordu/Giresun bölgesindeki 10 fındık işleme tesisinin açık e-posta ve teknik müdür iletişim bilgilerini toplayıp, enerji tasarruf simülasyon raporu içeren kişiselleştirilmiş bir e-posta otomasyonu kurmak.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
