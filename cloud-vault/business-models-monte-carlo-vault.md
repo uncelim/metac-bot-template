@@ -1,6 +1,6 @@
 # 🏛️ Uncelim Supreme — Bulut İş Modelleri & 10.000x Monte Carlo Kasası
 
-- **Son Güncelleme:** 25.12.2026 11:09
+- **Son Güncelleme:** 25.12.2026 11:44
 - **Versiyon:** v3.0-antidup-montecarlo-cloud
 - **Doğrulama Motoru:** Canlı Web Keşif + Şeytanın Avukatı Eleştiri + V2 Evrim + 10.000x Matematiksel Monte Carlo + GitHub Bulut Kasa
 - **Toplam Tekil (Tekrarsız) Model Sayısı:** 25
@@ -488,25 +488,25 @@
 
 ---
 
-## #25 — PartParity: Sıfır-Kayıtlı OEM Yedek Parça Eşdeğer & Kur Arbitraj Motoru
-- **Kategori:** Endüstriyel Veri & Mikro-SaaS / Tedarik Zekâsı | **Temas:** `SIFIR_KONTAK` | **Bölge:** `HIBRIT`
-- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 11:09
-- **Potansiyel Gelir:** 12. Ay Ort. $2,013/ay · 12 Ay Medyan $13,136
-- **Tahsilat Kanalı:** Paddle / LemonSqueezy (Global USD/EUR SaaS) + PayTR / Kurumsal Link (TR)
+## #25 — Sıfır-Temas Tarım Verimi Optimizasyon Motoru (ZeroContact AgriYield)
+- **Kategori:** AgriTech Mikro-SaaS | **Temas:** `SIFIR_KONTAK` | **Bölge:** `KARADENIZ_TR`
+- **Durum:** GÜÇLÜ ONAY (V2 Monte Carlo Skor: 100/100) | **Eklenme:** 25.12.2026 11:44
+- **Potansiyel Gelir:** 12. Ay Ort. $2,421/ay · 12 Ay Medyan $15,865
+- **Tahsilat Kanalı:** Stripe
 
-**⚙️ Mekanik:** Bakım ve satın alma mühendisleri makine yedek parça listelerini (BOM CSV/Excel) veya pahalı OEM kodlarını (rulman, sensör, kontaktör, pnömatik valf, mekanik salmastra) veri saklamayan (zero-retention) web arayüzüne yükler; sistem, deterministik kod çözümleyici ve teknik şartname karşılaştırma motoruyla birebir eşdeğer standart/alternatif parçaları, tolerans farklarını ve tahmini kur tasarrufunu anında raporlar. Gelir, self-servis aylık BOM/EOL izleme aboneliği ve tek seferlik toplu BOM maliyet-denetim paketlerinden satış görüşmesi olmadan tahsil edilir.
+**⚙️ Mekanik:** Çiftçilerden toplanan (anonimleştirilmiş ve izne dayalı) uydu görüntüleri, yerel hava durumu verileri ve toprak sensör verilerini (varsa) kullanarak, makine öğrenimi modelleriyle gelecekteki ürün verimini ve olası hastalık/zararlı risklerini tahmin eden bir SaaS platformu. Abonelik modeliyle (aylık/yıllık) gelir elde edilir.
 
-**📡 Pazar İstihbaratı:** Canlı makro telemetriye (ECB + Binance) göre 25.12.2026 itibarıyla EUR/TRY ₺55.1905, USD/TRY ₺51.604 ve EUR/USD 1.0695 seviyesindedir; yüksek döviz kuru Avrupa menşeli tek-kaynak OEM yedek parçalarda KOBİ ve fabrika bakım bütçelerini ciddi baskı altında tutmaktadır. Ayrıca ArXiv kaynaklı 'Private Information Disclosure from Web Searches' (http://arxiv.org/abs/1003.3242v3) çalışmasının işaret ettiği arama sorgularından özel bilgi sızması riski, endüstriyel işletmelerin kritik hat/BOM verilerini genel arama motorları veya halka açık sohbet araçlarıyla paylaşma konusundaki güvenlik çekincesini somutlaştırmaktadır.
+**📡 Pazar İstihbaratı:** Küresel tarım teknolojileri pazarının 2026 yılına kadar büyük bir hızla büyümesi bekleniyor; veri odaklı çiftçilik ve otomasyon çözümlerine olan talep artıyor. Özellikle gelişmekte olan ülkelerde ve niş ürünlerde (örneğin fındık) verimlilik artışı kritik öneme sahip.  Uydu görüntüleme ve AI tabanlı analiz hizmetleri giderek daha erişilebilir hale geliyor.
 
-**😈 Şeytanın Avukatı (Eleştiri):** 1) Ölümcül Hata ve Sorumluluk Riski: AI/parser katmanı tek bir kritik parametreyi (ör. C3 boşluk sınıfı, IP67/IP69K sızdırmazlık, ATEX Ex-d sertifikası veya yüksek sıcaklık gresi) atlarsa üretim hattı durur; tek bir hatalı ikame önerisi hem ağır tazminat/itibar kaybına hem de platformun terk edilmesine yol açar. 2) Vur-Kaç Trafik ve Yüksek Kayıp (Churn): Arıza anında acil eşdeğer arayan mühendis tek bir kodu sorgulayıp çıkar (yüksek churn), ayrıca DigiKey, RS, Mouser ve Misumi gibi dev distribütörler standart parça kodu SEO sorgularında zaten tepeyi tuttuğu için V1 ham sürümü düşük dönüşümde sıkışıp kalabilir.
+**😈 Şeytanın Avukatı (Eleştiri):** 1. Veri toplama zorlukları: Çiftçilerin hassas verilerini paylaşmaya ikna etmek ve veri gizliliğini sağlamak büyük bir engel. 2. Model doğruluğu ve genelleştirme: Farklı coğrafi bölgeler, toprak tipleri ve ürünler için yüksek doğrulukta tahminler yapabilen modeller geliştirmek ve bunları tek bir platformda yönetmek teknik olarak çok zorlayıcıdır.
 
-**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** V1'deki 'AI tahminci ve tekil sorgu' tuzağından çıkıp iki yapısal hamle yapılır: İlk olarak, kara kutu öneri yerine zorunlu güvenlik kapılı 'Kanıtlı Teknik Fark Tablosu' (datasheet kaynaklı gerilim, tolerans, IP/ATEX ve montaj ölçüsü doğrulama + mühendis onay kontrol listesi ve net B2B sorumluluk sınırı) mimarisine geçilir. İkinci olarak, tek seferlik acil aramayı bırakıp 'Sürekli BOM Kalkanı ve Üretimden Kalkan (EOL) Parça İzleme' aboneliğine pivot edilir: fabrika kritik yedek parça listesini anonim/zero-retention modda bir kez yükler; parça EOL ilan edildiğinde veya EUR/USD paritesi/kur farkı eşiği aşıp %25+ tasarruflu doğrulanmış muadil açıldığında otomatik aylık PDF/CSV tasarruf raporu alır. Dağıtım, dev distribütörlerin zayıf kaldığı 'üretimden kalkmış (discontinued/legacy) OEM kodu → modern eşdeğer hesaplayıcı' programmatic SEO sayfalarıyla sıfır-kontak kurulur.
+**🧬 V2 İyileştirme (Eleştiri Sonrası Evrim):** 1. Hassas veri paylaşımı için 'Veri Kredisi' sistemi: Çiftçiler verilerini paylaştıkça, platform üzerinde analiz raporları için kullanabilecekleri krediler kazanır. Bu, veri paylaşımını teşvik eder. 2. Niş ürün odaklı 'Fındık Optimizasyon Modülü': Karadeniz Bölgesi'ne özel, fındık verimi ve hastalıkları üzerine derinlemesine odaklanan ve yerel uzmanlarla (ortaklık modeliyle) desteklenen bir modül geliştirilerek başlangıçta bu nişte güçlü bir yer edinmek.
 
-**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $1,209 (Kâr %99.6) → V2 Evrim Sonrası Medyan $13,136 (+$11,927 artış, P10 $8,761 / P90 $17,893, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
-  - *V1 (Ham Fikir):* P10 `$570` · Medyan (P50) `$1209` · P90 `$1906` · Kâr Olasılığı `%99.6` · Skor `93/100`
-  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$8761` · Medyan (P50) `$13136` · P90 `$17893` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2013/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
+**🎲 10.000x Monte Carlo Sonucu:** 10.000x Monte Carlo (12 Ay): V1 Medyan $2,665 (Kâr %100) → V2 Evrim Sonrası Medyan $15,865 (+$13,200 artış, P10 $10,698 / P90 $21,545, Kâr Olasılığı %100, Skor 100/100 — GÜÇLÜ ONAY).
+  - *V1 (Ham Fikir):* P10 `$1574` · Medyan (P50) `$2665` · P90 `$3858` · Kâr Olasılığı `%100` · Skor `96/100`
+  - *V2 (Eleştiri+Evrim Sonrası):* P10 `$10698` · Medyan (P50) `$15865` · P90 `$21545` · Kâr Olasılığı `%100` · 12. Ay Nakit Akışı `$2421/ay` · Skor `100/100` (**GÜÇLÜ ONAY**)
 
-**🎯 Somut İlk Adım:** Bugün 2 saat içinde 14+ yıllık saha tecrübesiyle en sık yüksek marjla satılan 2 endüstriyel ailede (ör. standart endüktif yakınlık sensörleri ve rulman/pnömatik silindir ailesi) 30 adet yaygın EOL/pahalı OEM kodu için deterministik JSON eşleştirme ve zorunlu IP/tolerans uyarı şemasını çıkar; Cloudflare Pages üzerinde tek sayfalık zero-retention CSV yükleme demosu + waitlist/ön ödeme (LemonSqueezy $49 denetim paketi) linkini yayına al.
+**🎯 Somut İlk Adım:** Bugün, Google Earth Engine veya benzeri bir açık kaynak uydu görüntüleme API'si ile Karadeniz Bölgesi'ndeki fındık bahçeleri için örnek bir analiz (örn. NDVI haritası) oluşturma ve potansiyel veri kaynaklarını araştırma.
 **🔗 Kaynaklar:** http://arxiv.org/abs/1003.3242v3 · http://arxiv.org/abs/2304.03096v1 · http://arxiv.org/abs/2212.02946v1
 
 ---
